@@ -1,0 +1,85 @@
+:root{
+  --ink:#1d0f2b; --plum:#341a47; --pearl:#fff1f6; --muted:#d9bfd0;
+  --rose:#ff8fb1; --apricot:#ffc09f; --leaf:#7fd6b0; --gold:#ffd27a;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --script:"Marck Script","Segoe Script",cursive;
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100vh;color:var(--pearl);font:400 clamp(16px,2.2vw,18px)/1.7 var(--sans);
+  background:radial-gradient(120% 70% at 50% 0%,#5a2a6b 0%,var(--plum) 38%,var(--ink) 100%) fixed;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  overflow-x:hidden;
+}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero,main,.foot{position:relative;z-index:1}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px}
+.bloom{background:none;border:0;padding:0;cursor:pointer;width:min(72vw,340px);filter:drop-shadow(0 0 48px rgba(255,143,177,.45));-webkit-tap-highlight-color:transparent}
+.bloom svg{width:100%;height:auto;display:block}
+.bloom:focus-visible,.hug:focus-visible,.envelope:focus-visible,.petal:focus-visible,.down:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.p{transform-origin:100px 100px;transform:rotate(var(--a)) scale(0);animation:open 1.4s cubic-bezier(.2,.9,.25,1.15) forwards;animation-delay:calc(var(--i)*90ms + 300ms)}
+@keyframes open{to{transform:rotate(var(--a)) scale(1)}}
+.core{transform-origin:100px 100px;transform:scale(0);animation:open0 .8s 1.6s cubic-bezier(.2,.9,.25,1.4) forwards}
+@keyframes open0{to{transform:scale(1)}}
+.bloom:active svg{transform:scale(.97)}
+.date{margin:28px 0 0;font-size:.95rem;letter-spacing:.04em;color:var(--apricot)}
+h1{margin:6px 0 14px;font:italic 600 clamp(44px,13vw,104px)/1 var(--serif);color:var(--pearl);text-wrap:balance}
+.lead{max-width:34ch;margin:0 auto 28px;font-size:clamp(17px,2.6vw,21px);color:var(--muted)}
+.down{color:var(--ink);background:linear-gradient(135deg,var(--rose),var(--apricot));padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:600;box-shadow:0 10px 30px rgba(255,143,177,.35)}
+
+/* SECTIONS */
+.section{max-width:680px;margin:0 auto;padding:72px 20px}
+h2{font:italic 600 clamp(30px,6vw,46px)/1.15 var(--serif);margin:0 0 12px;text-align:center}
+
+/* ENVELOPE + LETTER */
+.envelope{display:block;width:100%;max-width:420px;margin:0 auto;padding:46px 20px 28px;position:relative;text-align:center;cursor:pointer;border:1px solid rgba(255,192,159,.4);border-radius:6px;color:var(--pearl);font:inherit;background:linear-gradient(160deg,#4a2760,#2b1540);box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .3s}
+.envelope:hover{transform:translateY(-3px)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(#5d3376,#4a2760);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .6s;transform-origin:top}
+.env-flap::after{content:"♥";position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);color:var(--rose);font-size:26px}
+.env-text{display:block;font:italic 600 28px/1.2 var(--serif);margin-top:30px}
+.env-hint{display:block;margin-top:6px;color:var(--muted);font-size:.9rem}
+.envelope[aria-expanded="true"] .env-flap{transform:rotateX(180deg)}
+.envelope[aria-expanded="true"] .env-hint{visibility:hidden}
+.letter-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s ease}
+.letter-wrap.open{grid-template-rows:1fr}
+.letter{overflow:hidden;min-height:0}
+.letter>*{margin-left:0;margin-right:0}
+.letter{background:var(--pearl);color:#3a2347;border-radius:4px;padding:0 clamp(20px,5vw,44px);margin-top:0;box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.letter-wrap.open .letter{padding-top:clamp(26px,5vw,44px);padding-bottom:clamp(26px,5vw,44px);margin-top:18px}
+.letter h2{text-align:left;color:#b0345f;font-size:clamp(28px,5vw,38px)}
+.letter p{margin:0 0 1em;font:500 clamp(19px,3.2vw,22px)/1.6 var(--serif);max-width:60ch}
+.sign{font:400 clamp(26px,5vw,34px)/1.2 var(--script)!important;color:#b0345f;text-align:right;margin:1.2em 0 0!important}
+
+/* REASONS */
+.sub{text-align:center;color:var(--muted);margin:0 0 28px}
+.petal-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.petal{width:58px;height:78px;border:0;cursor:pointer;background:linear-gradient(170deg,var(--rose),#e0567f);border-radius:50% 50% 50% 50%/70% 70% 30% 30%;transform:rotate(var(--r));color:var(--ink);font:600 16px var(--sans);transition:transform .3s,background .3s,box-shadow .3s}
+.petal:hover{transform:rotate(var(--r)) translateY(-6px)}
+.petal[aria-selected="true"]{background:linear-gradient(170deg,var(--gold),var(--apricot));transform:rotate(0) translateY(-10px) scale(1.12);box-shadow:0 14px 30px rgba(255,210,122,.4)}
+.reason{margin:34px auto 0;max-width:28ch;min-height:5.5em;text-align:center;font:italic 500 clamp(26px,5.4vw,38px)/1.25 var(--serif);color:var(--pearl)}
+.reason.swap{animation:swap .5s ease}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+
+/* WISHES */
+.wish ul{list-style:none;margin:28px 0 0;padding:0}
+.wish li{display:flex;gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(255,192,159,.25);font-size:clamp(17px,2.6vw,20px)}
+.wish li::before{content:"✿";color:var(--leaf);flex:none}
+.wish li:last-child{border-bottom:1px solid rgba(255,192,159,.25)}
+
+/* FOOTER */
+.foot{text-align:center;padding:40px 20px 80px}
+.foot p{font:italic 500 clamp(26px,6vw,40px)/1.25 var(--serif);margin:0 0 26px;text-wrap:balance}
+.hug{font:600 1.1rem var(--sans);color:var(--ink);background:linear-gradient(135deg,var(--gold),var(--apricot));border:0;border-radius:999px;padding:16px 38px;cursor:pointer;box-shadow:0 10px 30px rgba(255,210,122,.3);transition:transform .15s}
+.hug:active{transform:scale(.95)}
+
+@media (max-width:480px){.petal{width:50px;height:68px}.section{padding:56px 18px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .p,.core{animation-duration:.01s;animation-delay:0s}
+  .letter-wrap,.env-flap,.reason.swap{transition:none;animation:none}
+}

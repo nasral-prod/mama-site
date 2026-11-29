@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d0f2b">
+<title>Маме — с Днём матери</title>
+<meta name="description" content="Поздравление маме от сына">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Manrope:wght@400;600&family=Marck+Script&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <button class="bloom" id="bloom" aria-label="Цветок: нажми, и посыплются лепестки">
+    <svg id="flower" viewBox="0 0 200 200" role="img" aria-hidden="true"></svg>
+  </button>
+  <p class="date" id="date">День матери</p>
+  <h1 id="title">С Днём матери!</h1>
+  <p class="lead" id="lead"></p>
+  <a class="down" href="#letter">Прочитать письмо</a>
+</header>
+
+<main>
+  <section id="letter" class="section">
+    <button class="envelope" id="envelope" aria-expanded="false" aria-controls="letterBody">
+      <span class="env-flap"></span>
+      <span class="env-text">Письмо для тебя</span>
+      <span class="env-hint">Нажми, чтобы открыть</span>
+    </button>
+    <div class="letter-wrap" id="letterBody">
+      <article class="letter">
+        <h2 id="greeting"></h2>
+        <div id="letterText"></div>
+        <p class="sign" id="sign"></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section reasons">
+    <h2>За что я тебя люблю</h2>
+    <p class="sub">Выбери лепесток</p>
+    <div class="petal-row" id="petalRow" role="tablist"></div>
+    <blockquote class="reason" id="reason" aria-live="polite">Нажми на любой лепесток.</blockquote>
+  </section>
+
+  <section class="section wish">
+    <h2>Мои пожелания</h2>
+    <ul id="wishes"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p id="outro"></p>
+  <button class="hug" id="hug">Обнять</button>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
